@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MashNote - Your Writing Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h1>MashNote</h1>
+                <span>Your Writing Space</span>
+            </div>
+
+            <button id="newNoteBtn" class="new-note-button">
+                + New Document
+            </button>
+
+            <div class="sidebar-heading">
+                Your Documents
+            </div>
+
+            <div id="documentList" class="document-list">
+            </div>
+
+        </aside>
+
+        <!-- Main Editor -->
+        <main class="main-editor">
+
+            <header class="editor-header">
+
+                <div class="header-left">
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="header-right">
+                    <span id="savestatus">Not saved</span>
+                </div>
+
+            </header>
+
+            <!-- Document Tabs -->
+            <nav id="tabcontainer" class="tab-container">
+            </nav>
+
+            <!-- Writing Area -->
+            <section class="writing-area">
+
+                <input
+                    type="text"
+                    id="documentTitle"
+                    class="document-title"
+                    placeholder="Document Title"
+                >
+
+                <textarea
+                    id="editor"
+                    class="editor"
+                    placeholder="Start writing here..."
+                    spellcheck="true"
+                ></textarea>
+
+                <footer class="status-bar">
+
+                    <div id="wordCount">Word Count: 0</div>
+
+                    <div id="charCount">Character Count: 0</div>
+
+                    <div class="status-right">
+                        Markdown Editor
+                    </div>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
