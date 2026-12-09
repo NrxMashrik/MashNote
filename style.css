@@ -240,6 +240,126 @@ body {
 }
 
 /* =====================================
+   6.5 Floating Ink Toolbar
+   ===================================== */
+
+.main-editor {
+    position: relative;
+}
+
+.ink-toolbar {
+    position: absolute;
+    top: 112px;
+    right: 25px;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 13px;
+
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+/* Tool Groups */
+
+.ink-tool-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Toolbar Buttons */
+
+.ink-tool,
+.ink-setting {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #555555;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.ink-tool:hover,
+.ink-setting:hover {
+    background: #f0f0f0;
+    color: #222222;
+}
+
+/* Active Tool */
+
+.ink-tool.active {
+    background: #e8efff;
+    color: #2563eb;
+}
+
+/* Toolbar Divider */
+
+.ink-toolbar-divider {
+    width: 1px;
+    height: 27px;
+    background: #e5e5e5;
+}
+
+/* Colour Picker */
+
+.ink-color-control {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.ink-color-control input {
+    width: 25px;
+    height: 25px;
+
+    padding: 2px;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Ink Thickness */
+
+#inkThickness {
+    width: 85px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* Toolbar Settings */
+
+.ink-setting {
+    font-size: 17px;
+}
+
+
+/* =====================================
    7. Writing Area
    ===================================== */
 
@@ -248,10 +368,13 @@ body {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
-    padding: 55px 60px;
+    padding: 90px 60px 55px;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }
 
 /* Document Title */
@@ -285,6 +408,8 @@ body {
     line-height: 1.9;
     color: #444444;
     background: transparent;
+    position: relative;
+    z-index: 2;
 }
 
 .editor::placeholder {
@@ -384,6 +509,27 @@ body {
     .tab-container {
         padding: 0 8px;
     }
+    .ink-toolbar {
+    top: 105px;
+    right: 10px;
+    gap: 5px;
+    padding: 6px;
+}
+
+.ink-tool,
+.ink-setting {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+}
+
+#inkThickness {
+    width: 55px;
+}
+
+.writing-area {
+    padding-top: 85px;
+}
 
 }
 
@@ -408,7 +554,7 @@ body {
     }
 
     .writing-area {
-        padding: 25px 12px;
+        padding: 85px 25px 12px;
     }
 
     .document-title {
@@ -421,3 +567,20 @@ body {
     }
 
 }
+
+/* =====================================
+   13. Ink Canvas Preparation
+   ===================================== */
+
+.ink-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: 3;
+
+    pointer-events: none;
+    touch-action: none;
+}
+

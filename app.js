@@ -71,7 +71,25 @@ const saveStatus =
 
  const saveButton =
     document.getElementById("saveBtn");
+    console.log("MASHNOTE INK TEST 001");
 
+/* =====================================
+   2.5 Ink Engine - Tool Definitions
+   ===================================== */
+
+const INK_TOOLS = Object.freeze({
+    SELECT: "select",
+    PEN: "pen",
+    PENCIL: "pencil",
+    HIGHLIGHTER: "highlighter",
+    ERASER: "eraser"
+});
+
+// Default active tool
+let activeInkTool = INK_TOOLS.SELECT;
+
+console.log("[Ink Debug] Tools:", INK_TOOLS);
+console.log("[Ink Debug] Active tool:", activeInkTool);
 
 /* =====================================
    3. Save Documents

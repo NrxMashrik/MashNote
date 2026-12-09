@@ -53,6 +53,61 @@
             <nav id="tabcontainer" class="tab-container">
             </nav>
 
+<!-- Floating Ink Toolbar -->
+<div id="inkToolbar" class="ink-toolbar">
+
+    <!-- Drawing Tools -->
+    <div class="ink-tool-group">
+
+        <button type="button" class="ink-tool active" data-tool="select" title="Select">
+            ↖
+        </button>
+
+        <button type="button" class="ink-tool" data-tool="pen" title="Pen">
+            ✒
+        </button>
+
+        <button type="button" class="ink-tool" data-tool="pencil" title="Pencil">
+            ✎
+        </button>
+
+        <button type="button" class="ink-tool" data-tool="highlighter" title="Highlighter">
+            ▰
+        </button>
+
+        <button type="button" class="ink-tool" data-tool="eraser" title="Eraser">
+            ▱
+        </button>
+
+    </div>
+
+    <div class="ink-toolbar-divider"></div>
+
+    <!-- Ink Settings -->
+    <div class="ink-tool-group">
+
+        <label class="ink-color-control" title="Ink Colour">
+            <input type="color" id="inkColor" value="#222222">
+        </label>
+
+        <input
+            type="range"
+            id="inkThickness"
+            min="1"
+            max="30"
+            value="3"
+            title="Ink Thickness"
+        >
+
+        <button type="button" id="inkSettingsBtn" class="ink-setting" title="More Settings">
+            ⚙
+        </button>
+
+    </div>
+
+</div>
+
+
             <!-- Writing Area -->
             <section class="writing-area">
 
@@ -62,13 +117,25 @@
                     class="document-title"
                     placeholder="Document Title"
                 >
+                
+                 <!-- Editor Surface -->
+                <div class="editor-surface">
 
-                <textarea
-                    id="editor"
-                    class="editor"
-                    placeholder="Start writing here..."
-                    spellcheck="true"
-                ></textarea>
+                    <!-- Text Layer -->
+                    <textarea
+                        id="editor"
+                        class="editor"
+                        placeholder="Start writing here..."
+                        spellcheck="true"
+                    ></textarea>
+
+                    <!-- Ink Canvas Layer -->
+                    <canvas
+                        id="inkCanvas"
+                        class="ink-canvas"
+                    ></canvas>
+
+                </div>
 
                 <footer class="status-bar">
 
