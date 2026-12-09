@@ -69,6 +69,9 @@ const charCount =
 const saveStatus =
     document.getElementById("savestatus");
 
+ const saveButton =
+    document.getElementById("saveBtn");
+
 
 /* =====================================
    3. Save Documents
@@ -326,6 +329,56 @@ function updateWordCount() {
 
 }
 
+/* =====================================
+   12.5 Save Document to Windows
+   ===================================== */
+
+async function saveToFile() {
+
+    const doc = getActiveDocument();
+
+    if (!doc) return;
+
+    saveStatus.textContent = "Opening Save Dialog...";
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8765/save",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: doc.title || "Untitled",
+                    content: doc.content || ""
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Save failed");
+        }
+
+        if (result.status === "success") {
+            saveStatus.textContent = "Saved to PC";
+        } else if (result.status === "cancelled") {
+            saveStatus.textContent = "Save cancelled";
+        }
+
+    } catch (error) {
+
+        console.error("File saving failed:", error);
+
+        saveStatus.textContent = "File save failed";
+
+    }
+}
+
+
 
 /* =====================================
    13. Event Listeners
@@ -352,6 +405,11 @@ editor.addEventListener(
 documentTitle.addEventListener(
     "input",
     updateDocument
+);
+
+saveButton.addEventListener(
+    "click",
+    saveToFile
 );
 
 
