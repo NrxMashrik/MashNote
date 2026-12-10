@@ -377,6 +377,19 @@ body {
     overflow: hidden;
 }
 
+
+/* Editor Surface - Text and Ink Container */
+
+.editor-surface {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
 /* Document Title */
 
 .document-title {
