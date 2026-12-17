@@ -1,161 +1,456 @@
 
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MashNote - Your Writing Space</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="MashNote - Think, create and organise your ideas.">
+  <title>MashNote</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
+  <div class="app-shell">
 
-    <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MashNote home">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">
+          MashNote
+          <small>Think. Create. Organise.</small>
+        </span>
+      </a>
 
-            <div class="brand">
-                <h1>MashNote</h1>
-                <span>Your Writing Space</span>
-            </div>
+      <div class="sidebar-section-label">WORKSPACE</div>
 
-            <button id="newNoteBtn" class="new-note-button">
-                + New Document
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view="whiteboard">
+          <span class="nav-icon">▦</span>
+          <span>Whiteboard</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="documents">
+          <span class="nav-icon">▤</span>
+          <span>Documents</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-list-heading">
+        <span id="libraryHeading">YOUR BOARDS</span>
+
+        <button
+          id="newNoteBtn"
+          class="icon-button small"
+          type="button"
+          title="Create a new document"
+          aria-label="Create a new document">
+          ＋
+        </button>
+      </div>
+
+      <div
+        id="documentList"
+        class="library-list"
+        aria-label="Your documents">
+      </div>
+
+      <div class="sidebar-bottom">
+        <span class="sidebar-avatar">M</span>
+
+        <span>
+          <strong>MashNote</strong>
+          <small>Personal workspace</small>
+        </span>
+
+        <span class="sidebar-bottom-mark">✦</span>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN APPLICATION -->
+    <main class="main-area">
+
+      <!-- =====================================
+           INFINITE WHITEBOARD WORKSPACE
+      ====================================== -->
+
+      <section
+        id="whiteboardView"
+        class="workspace-view whiteboard-view">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+          <div class="topbar-context">
+            <span class="context-kicker">CREATIVE SPACE</span>
+            <h1>Whiteboard</h1>
+          </div>
+
+          <div class="topbar-actions">
+
+            <span class="save-indicator">
+              <i></i>
+              Infinite workspace
+            </span>
+
+            <button
+              class="button button-primary"
+              id="boardExportBtn"
+              type="button">
+              Export PNG
             </button>
 
-            <div class="sidebar-heading">
-                Your Documents
+          </div>
+
+        </header>
+
+
+        <!-- WHITEBOARD LAYOUT -->
+        <div class="whiteboard-layout">
+
+          <!-- VERTICAL TOOLBAR -->
+          <aside
+            class="board-toolbar"
+            role="toolbar"
+            aria-label="Whiteboard tools">
+
+            <div class="toolbar-group">
+
+              <button
+                class="tool-button selected"
+                type="button"
+                data-board-tool="select"
+                title="Select (V)"
+                aria-label="Select">
+                ↖
+              </button>
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="pen"
+                title="Pen (P)"
+                aria-label="Pen">
+                ✎
+              </button>
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="highlighter"
+                title="Highlighter"
+                aria-label="Highlighter">
+                ▰
+              </button>
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="eraser"
+                title="Eraser (E)"
+                aria-label="Eraser">
+                ▱
+              </button>
+
             </div>
 
-            <div id="documentList" class="document-list">
+
+            <div class="toolbar-rule"></div>
+
+
+            <div class="toolbar-group">
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="text"
+                title="Text (T)"
+                aria-label="Text">
+                T
+              </button>
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="sticky"
+                title="Sticky note (N)"
+                aria-label="Sticky note">
+                ▧
+              </button>
+
+              <button
+                class="tool-button"
+                type="button"
+                data-board-tool="shape"
+                title="Shapes"
+                aria-label="Shapes">
+                ◇
+              </button>
+
             </div>
 
-        </aside>
 
-        <!-- Main Editor -->
-        <main class="main-editor">
-
-            <header class="editor-header">
-
-                <div class="header-left">
-                    <span class="status-dot"></span>
-                </div>
-
-                <div class="header-right">
-                    <span id="savestatus">Not saved</span>
-                    <button id="saveBtn" class="save-button" type="button">Save</button>
-                </div>
-
-            </header>
-
-            <!-- Document Tabs -->
-            <nav id="tabcontainer" class="tab-container">
-            </nav>
-
-<!-- Floating Ink Toolbar -->
-<div id="inkToolbar" class="ink-toolbar">
-
-    <!-- Drawing Tools -->
-    <div class="ink-tool-group">
-
-        <button type="button" class="ink-tool active" data-tool="select" title="Select">
-            ↖
-        </button>
-
-        <button type="button" class="ink-tool" data-tool="pen" title="Pen">
-            ✒
-        </button>
-
-        <button type="button" class="ink-tool" data-tool="pencil" title="Pencil">
-            ✎
-        </button>
-
-        <button type="button" class="ink-tool" data-tool="highlighter" title="Highlighter">
-            ▰
-        </button>
-
-        <button type="button" class="ink-tool" data-tool="eraser" title="Eraser">
-            ▱
-        </button>
-
-    </div>
-
-    <div class="ink-toolbar-divider"></div>
-
-    <!-- Ink Settings -->
-    <div class="ink-tool-group">
-
-        <label class="ink-color-control" title="Ink Colour">
-            <input type="color" id="inkColor" value="#222222">
-        </label>
-
-        <input
-            type="range"
-            id="inkThickness"
-            min="1"
-            max="30"
-            value="3"
-            title="Ink Thickness"
-        >
-
-        <button type="button" id="inkSettingsBtn" class="ink-setting" title="More Settings">
-            ⚙
-        </button>
-
-    </div>
-
-</div>
+            <div class="toolbar-rule"></div>
 
 
-            <!-- Writing Area -->
-            <section class="writing-area">
+            <!-- INK COLOUR -->
+            <label
+              class="color-picker-wrap"
+              title="Ink colour">
 
-                <input
-                    type="text"
-                    id="documentTitle"
-                    class="document-title"
-                    placeholder="Document Title"
-                >
-                
-                 <!-- Editor Surface -->
-                <div class="editor-surface">
+              <input
+                id="boardColor"
+                type="color"
+                value="#554b40"
+                aria-label="Ink colour">
 
-                    <!-- Text Layer -->
-                    <textarea
-                        id="editor"
-                        class="editor"
-                        placeholder="Start writing here..."
-                        spellcheck="true"
-                    ></textarea>
+            </label>
 
-                    <!-- Ink Canvas Layer -->
-                    <canvas
-                        id="inkCanvas"
-                        class="ink-canvas"
-                    ></canvas>
 
-                </div>
+            <!-- INK THICKNESS -->
+            <input
+              id="boardThickness"
+              class="thickness-control"
+              type="range"
+              min="1"
+              max="24"
+              value="3"
+              aria-label="Ink thickness">
 
-                <footer class="status-bar">
+          </aside>
 
-                    <div id="wordCount">Word Count: 0</div>
 
-                    <div id="charCount">Character Count: 0</div>
+          <!-- INFINITE CANVAS VIEWPORT -->
+          <div
+            id="boardViewport"
+            class="board-viewport"
+            aria-label="Infinite whiteboard canvas"
+            tabindex="0">
 
-                    <div class="status-right">
-                        Markdown Editor
-                    </div>
+            <!-- CAMERA-CONTROLLED WORLD -->
+            <div
+              id="boardStage"
+              class="board-stage">
 
-                </footer>
+              <!-- SINGLE CONTINUOUS WORLD -->
+              <div
+                id="boardPages"
+                class="board-world"
+                aria-label="Infinite whiteboard world">
 
-            </section>
+              </div>
 
-        </main>
+            </div>
 
-    </div>
 
-   <script type="module" src="/app.js"></script>
+            <!-- EMPTY CANVAS MESSAGE -->
+            <div
+              class="board-empty-hint"
+              id="boardHint">
+
+              <span class="hint-sparkle">✦</span>
+
+              <strong>Your ideas belong here.</strong>
+
+              <span>
+                Start drawing, writing or organising your thoughts.
+              </span>
+
+            </div>
+
+
+            <!-- ZOOM CONTROLS -->
+            <div
+              class="board-zoom-controls"
+              aria-label="Canvas zoom controls">
+
+              <button
+                id="zoomOutBtn"
+                type="button"
+                title="Zoom out">
+                −
+              </button>
+
+              <span id="zoomLevel">100%</span>
+
+              <button
+                id="zoomInBtn"
+                type="button"
+                title="Zoom in">
+                ＋
+              </button>
+
+              <span class="zoom-divider"></span>
+
+              <button
+                id="zoomResetBtn"
+                type="button"
+                title="Reset zoom">
+                100%
+              </button>
+
+              <button
+                id="zoomFitBtn"
+                type="button"
+                title="Fit content">
+                Fit
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- BOARD STATUSBAR -->
+          <footer class="board-statusbar">
+
+            <span>
+              <i class="status-dot"></i>
+              Infinite canvas
+            </span>
+
+            <span id="boardCoordinates">
+              X: 0 · Y: 0
+            </span>
+
+            <span>
+              Space + drag to pan
+            </span>
+
+          </footer>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           DOCUMENT WORKSPACE
+      ====================================== -->
+
+      <section
+        id="documentsView"
+        class="workspace-view documents-view"
+        hidden>
+
+        <!-- DOCUMENT TOPBAR -->
+        <header class="topbar document-topbar">
+
+          <div class="topbar-context">
+            <span class="context-kicker">WRITING SPACE</span>
+            <h1>Documents</h1>
+          </div>
+
+          <div class="topbar-actions">
+
+            <span id="savestatus" class="save-indicator">
+              Not saved
+            </span>
+
+            <button
+              id="saveBtn"
+              class="button button-quiet"
+              type="button">
+              Save to PC
+            </button>
+
+            <button
+              id="deleteDocumentBtn"
+              class="button button-danger"
+              type="button"
+              disabled>
+              Delete
+            </button>
+
+          </div>
+
+        </header>
+
+
+        <!-- DOCUMENT WORKSPACE -->
+        <div class="document-workspace">
+
+          <!-- DOCUMENT TABS -->
+          <nav
+            id="tabcontainer"
+            class="document-tabs"
+            aria-label="Open document tabs">
+          </nav>
+
+
+          <!-- EDITOR PANEL -->
+          <section class="document-editor-panel">
+
+            <div class="document-heading">
+
+              <span class="document-kicker">DOCUMENT</span>
+
+              <input
+                id="documentTitle"
+                class="document-title"
+                type="text"
+                placeholder="Untitled document"
+                aria-label="Document title"
+                autocomplete="off">
+
+              <p class="document-description">
+                A quiet space for your thoughts, notes and writing.
+              </p>
+
+            </div>
+
+
+            <!-- DOCUMENT PAPER -->
+            <div class="document-paper">
+
+              <textarea
+                id="editor"
+                class="document-editor"
+                placeholder="Start writing here..."
+                spellcheck="true"
+                aria-label="Document content">
+              </textarea>
+
+            </div>
+
+
+            <!-- DOCUMENT STATUSBAR -->
+            <footer class="document-statusbar">
+
+              <span id="wordCount">Word Count: 0</span>
+
+              <span class="status-separator">·</span>
+
+              <span id="charCount">Character Count: 0</span>
+
+              <span class="status-spacer"></span>
+
+              <span class="document-status-label">
+                Document editor
+              </span>
+
+            </footer>
+
+          </section>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script type="module" src="/app.js"></script>
 
 </body>
 </html>
