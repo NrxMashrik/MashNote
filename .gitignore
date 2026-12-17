@@ -13,3 +13,6 @@ python/*.pyc
 
 # MashNote SQLite database
 python/mashnote.db
+
+# Rust build artifacts
+/target/

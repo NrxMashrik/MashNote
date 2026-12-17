@@ -1,6 +1,9 @@
+pub mod config;
+pub mod document;
 pub mod error;
 pub mod point;
-
+pub use config::InkConfig;
+pub use document::{Document, DocumentId};
 pub use error::InkError;
 pub use point::{InkPoint, InkTilt};
 

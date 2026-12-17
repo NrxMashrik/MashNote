@@ -1,599 +1,1428 @@
 
-/* =====================================
-   MashNote - Main Stylesheet
-   ===================================== */
+/* =========================================================
+   MASHNOTE
+   Infinite Whiteboard + Document Workspace
+   Theme: Warm Ivory
+   ========================================================= */
 
-/* 1. Global Reset */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f0e7;
+  --sidebar: #eee8dc;
+  --paper: #fffdf8;
+  --paper-2: #faf7f0;
+
+  --ink: #302d28;
+  --muted: #898174;
+  --faint: #aaa294;
+
+  --line: #e4ddcf;
+  --line-strong: #d7cdbc;
+
+  --accent: #a87952;
+  --accent-dark: #8f6748;
+  --accent-soft: #eee0cf;
+
+  --danger: #bd5b50;
+  --green: #718a70;
+
+  --shadow:
+    0 12px 36px rgba(65, 49, 29, .07),
+    0 2px 8px rgba(65, 49, 29, .04);
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-/* 2. Body */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
 
 body {
-    background: #f5f5f5;
-    color: #222;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 3. Main Application Layout */
-
-.app-container {
-    display: flex;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-/* =====================================
-   4. Sidebar
-   ===================================== */
+button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================================
+   APPLICATION SHELL
+   ========================================================= */
+
+.app-shell {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
 
 .sidebar {
-    width: 250px;
-    min-width: 250px;
-    height: 100%;
-    padding: 20px 15px;
-    background: #f8f8f8;
-    border-right: 1px solid #dddddd;
-    display: flex;
-    flex-direction: column;
-}
+  display: flex;
+  flex-direction: column;
 
-/* Brand */
+  flex: 0 0 252px;
+  width: 252px;
+  min-width: 252px;
+
+  padding: 25px 17px 15px;
+
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+}
 
 .brand {
-    padding: 5px 10px;
-    margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin: 0 5px 37px;
+
+  color: inherit;
+  text-decoration: none;
 }
 
-.brand h1 {
-    font-size: 23px;
-    font-weight: bold;
-    color: #222;
-    margin-bottom: 5px;
+.brand-mark {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+
+  border-radius: 12px;
+
+  background: var(--accent);
+  color: white;
+
+  font: 700 24px Georgia, serif;
+
+  box-shadow: 0 4px 10px #8f67482b;
 }
 
-.brand span {
-    font-size: 12px;
-    color: #888;
+.brand-name {
+  font: 700 22px Georgia, serif;
+  letter-spacing: -.6px;
 }
 
-/* New Document Button */
+.brand-name small {
+  display: block;
+  margin-top: 3px;
 
-.new-note-button {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 7px;
-    background: #242424;
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 30px;
-    transition: background 0.2s ease;
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .1px;
 }
 
-.new-note-button:hover {
-    background: #444444;
+.sidebar-section-label,
+.sidebar-list-heading {
+  color: var(--faint);
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.25px;
 }
 
-.new-note-button:active {
-    transform: scale(0.98);
+.sidebar-section-label {
+  margin: 0 8px 11px;
 }
 
-/* Sidebar Heading */
-
-.sidebar-heading {
-    font-size: 10px;
-    color: #888888;
-    letter-spacing: 1px;
-    padding: 0 10px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
+.primary-nav {
+  display: grid;
+  gap: 5px;
 }
 
-/* Document List */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 
-.document-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    overflow-y: auto;
-    flex: 1;
+  min-height: 42px;
+  padding: 0 12px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #71695d;
+
+  text-align: left;
+  font-size: 13px;
+
+  cursor: pointer;
+  transition: .16s ease;
+}
+
+.nav-item:hover {
+  background: #fffdf866;
+  color: var(--ink);
+}
+
+.nav-item.active {
+  background: var(--paper);
+  border-color: var(--line);
+
+  color: var(--ink);
+  font-weight: 650;
+
+  box-shadow: 0 2px 6px #49391d0a;
+}
+
+.nav-icon {
+  width: 19px;
+
+  color: var(--accent);
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  margin: 22px 3px 17px;
+  background: var(--line-strong);
+}
+
+.sidebar-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 0 5px 10px 8px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--line-strong);
+
+  background: #fffdf8a8;
+  color: var(--accent-dark);
+
+  cursor: pointer;
+}
+
+.icon-button.small {
+  width: 25px;
+  height: 25px;
+
+  border-radius: 7px;
+  font-size: 17px;
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow: auto;
 }
 
 .document-item {
-    padding: 11px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+
+  min-height: 37px;
+  padding: 8px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  color: #70685d;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .document-item:hover {
-    background: #e2e2e2;
+  background: #fffdf866;
+  color: var(--ink);
 }
 
 .document-item.active {
-    background: #dedede;
-    font-weight: bold;
+  background: var(--paper);
+  border-color: var(--line);
+
+  color: var(--ink);
+  font-weight: 650;
 }
 
-/* =====================================
-   5. Main Editor
-   ===================================== */
+.sidebar-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 
-.main-editor {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    height: 100%;
-    background: #ffffff;
+  margin-top: 15px;
+  padding: 13px 5px 2px;
+
+  border-top: 1px solid var(--line-strong);
 }
 
-/* Editor Header */
+.sidebar-avatar {
+  display: grid;
+  place-items: center;
 
-.editor-header {
-    height: 55px;
-    min-height: 55px;
-    border-bottom: 1px solid #eeeeee;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 25px;
-    font-size: 12px;
-    color: #888888;
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+
+  font: 700 15px Georgia, serif;
 }
 
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
+.sidebar-bottom strong,
+.sidebar-bottom small {
+  display: block;
 }
 
-.header-right {
-    display: flex;
-    align-items: center;
-}
-.save-button {
-    margin-left: 18px;
-    padding: 8px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
+.sidebar-bottom strong {
+  font-size: 11px;
 }
 
-.save-button:hover {
-    background: #1d4ed8;
+.sidebar-bottom small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
 }
 
-.save-button:active {
-    transform: scale(0.97);
+.sidebar-bottom-mark {
+  margin-left: auto;
+  color: var(--accent);
 }
 
-/* Save Status Indicator */
 
+/* =========================================================
+   MAIN WORKSPACE
+   ========================================================= */
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.workspace-view {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 78px;
+  padding: 0 31px;
+
+  background: #fffdf8a6;
+  border-bottom: 1px solid var(--line);
+}
+
+.context-kicker,
+.document-kicker {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--accent);
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.45px;
+}
+
+.topbar h1 {
+  margin: 0;
+
+  font: 700 22px Georgia, serif;
+  letter-spacing: -.3px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.save-indicator i,
 .status-dot {
-    width: 7px;
-    height: 7px;
-    background: #42ad78;
-    border-radius: 50%;
-    display: inline-block;
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--green);
 }
 
-/* =====================================
-   6. Document Tabs
-   ===================================== */
 
-.tab-container {
-    display: flex;
-    align-items: center;
-    min-height: 43px;
-    border-bottom: 1px solid #eeeeee;
-    padding: 0 15px;
-    gap: 5px;
-    overflow-x: auto;
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.button {
+  min-height: 35px;
+  padding: 0 13px;
+
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+
+  background: var(--paper);
+  color: var(--ink);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  cursor: pointer;
+  transition: .15s ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #f8f0e5;
+}
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.button-danger {
+  border-color: #e4c7c1;
+  background: #fff9f7;
+  color: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: #f9e9e5;
+}
+
+.button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   INFINITE WHITEBOARD LAYOUT
+   ========================================================= */
+
+.whiteboard-layout {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 39px;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 15px 20px 0;
+  gap: 0 15px;
+}
+
+
+/* =========================================================
+   VERTICAL TOOLBAR
+   ========================================================= */
+
+.board-toolbar {
+  grid-column: 1;
+  grid-row: 1;
+
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 58px;
+  height: fit-content;
+
+  padding: 11px 7px;
+
+  border: 1px solid #ddd3c3;
+  border-radius: 13px;
+
+  background: #fffdf8f5;
+
+  box-shadow: 0 7px 22px #49391d14;
+
+  backdrop-filter: blur(12px);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.tool-button {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #71695d;
+
+  font-size: 19px;
+
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.tool-button:hover {
+  background: #f2eadf;
+  color: var(--ink);
+}
+
+.tool-button.selected {
+  border-color: #ddc7ad;
+  background: var(--accent-soft);
+  color: #785638;
+}
+
+.tool-button:active {
+  transform: scale(.96);
+}
+
+.toolbar-rule {
+  width: 29px;
+  height: 1px;
+
+  background: var(--line);
+}
+
+
+/* =========================================================
+   COLOUR PICKER
+   ========================================================= */
+
+.color-picker-wrap {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  cursor: pointer;
+}
+
+.color-picker-wrap input {
+  width: 27px;
+  height: 27px;
+
+  padding: 2px;
+
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+
+  background: transparent;
+  cursor: pointer;
+}
+
+.color-picker-wrap input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-picker-wrap input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   BRUSH THICKNESS
+   ========================================================= */
+
+.thickness-control {
+  width: 39px;
+  height: 90px;
+
+  margin: 5px 0;
+
+  writing-mode: vertical-lr;
+  direction: rtl;
+
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   INFINITE CANVAS VIEWPORT
+   ========================================================= */
+
+.board-viewport {
+  grid-column: 2;
+  grid-row: 1;
+
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e0d8ca;
+  border-radius: 13px;
+
+  background-color: #eee9df;
+
+  background-image:
+    radial-gradient(#c9bead 0.8px, transparent 0.8px);
+
+  background-size: 22px 22px;
+
+  overscroll-behavior: none;
+
+  touch-action: none;
+
+  cursor: default;
+  isolation: isolate;
+}
+
+.board-viewport:focus {
+  outline: none;
+}
+
+.board-viewport.is-panning,
+.board-viewport.space-pan-ready {
+  cursor: grab;
+}
+
+.board-viewport.is-panning {
+  cursor: grabbing;
+}
+
+
+/* =========================================================
+   CAMERA STAGE
+   JavaScript controls its position and transform.
+   ========================================================= */
+
+.board-stage {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 10000px;
+  height: 10000px;
+
+  transform-origin: 0 0;
+
+  will-change: transform;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   INFINITE WORLD
+   ========================================================= */
+
+.board-world {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  background-color: transparent;
+  background-image: none;
+
+  transform-origin: 0 0;
+
+  pointer-events: none;
+}
+
+
+/* Drawing surfaces created by JavaScript */
+
+.board-world canvas,
+.board-canvas {
+  position: absolute;
+
+  display: block;
+
+  touch-action: none;
+  pointer-events: auto;
+}
+
+
+/* Generic drawing canvas */
+
+.board-world canvas {
+  max-width: none;
+  max-height: none;
+}
+
+
+/* =========================================================
+   EMPTY CANVAS MESSAGE
+   ========================================================= */
+
+.board-empty-hint {
+  position: absolute;
+  z-index: 2;
+
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  transform: translate(-50%, -50%);
+
+  color: #aaa092;
+  text-align: center;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.board-empty-hint strong {
+  color: #8c8274;
+  font: 600 17px Georgia, serif;
+}
+
+.board-empty-hint span:last-child {
+  font-size: 11px;
+}
+
+.hint-sparkle {
+  color: var(--accent);
+  font-size: 25px;
+}
+
+
+/* =========================================================
+   ZOOM CONTROLS
+   ========================================================= */
+
+.board-zoom-controls {
+  position: absolute;
+
+  right: 16px;
+  bottom: 16px;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 5px;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: #fffdf8ed;
+
+  box-shadow: 0 4px 14px #49391d0d;
+
+  backdrop-filter: blur(10px);
+}
+
+.board-zoom-controls button {
+  min-width: 30px;
+  height: 29px;
+
+  padding: 0 7px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: #71695d;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.board-zoom-controls button:hover {
+  background: #f1e8dc;
+  color: var(--ink);
+}
+
+.board-zoom-controls button:active {
+  transform: scale(.95);
+}
+
+#zoomLevel {
+  min-width: 44px;
+
+  color: #766e62;
+
+  font-size: 10px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom-divider {
+  width: 1px;
+  height: 18px;
+
+  margin: 0 3px;
+
+  background: var(--line);
+}
+
+
+/* =========================================================
+   BOARD STATUSBAR
+   ========================================================= */
+
+.board-statusbar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 39px;
+
+  gap: 12px;
+
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.board-statusbar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-statusbar > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#boardCoordinates {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   DOCUMENT WORKSPACE
+   ========================================================= */
+
+.documents-view {
+  background: var(--bg);
+}
+
+.document-topbar {
+  min-height: 78px;
+}
+
+.document-workspace {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 30px 15px;
+}
+
+
+/* =========================================================
+   DOCUMENT TABS
+   ========================================================= */
+
+.document-tabs {
+  display: flex;
+  align-items: stretch;
+
+  gap: 4px;
+
+  min-height: 46px;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid var(--line);
 }
 
 .document-tab {
-    padding: 12px 15px;
-    font-size: 12px;
-    color: #888888;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-    transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  max-width: 220px;
+  min-width: 100px;
+
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+
+  color: var(--muted);
+  font-size: 11px;
+
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.document-tab > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .document-tab:hover {
-    color: #222222;
+  background: #fffdf86b;
+  color: var(--ink);
 }
 
 .document-tab.active {
-    color: #222222;
-    border-bottom-color: #222222;
+  border-color: var(--line);
+  border-bottom-color: var(--accent);
+
+  background: var(--paper);
+  color: var(--ink);
+
+  font-weight: 650;
 }
 
 .tab-close {
-    margin-left: 10px;
-    color: #999999;
-    cursor: pointer;
+  display: grid;
+  place-items: center;
+
+  width: 18px;
+  height: 18px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: #a79d8f;
+
+  font-size: 16px;
+  cursor: pointer;
 }
 
 .tab-close:hover {
-    color: #e04444;
-}
-
-/* =====================================
-   6.5 Floating Ink Toolbar
-   ===================================== */
-
-.main-editor {
-    position: relative;
-}
-
-.ink-toolbar {
-    position: absolute;
-    top: 112px;
-    right: 25px;
-    z-index: 100;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 9px 13px;
-
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
-}
-
-/* Tool Groups */
-
-.ink-tool-group {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* Toolbar Buttons */
-
-.ink-tool,
-.ink-setting {
-    width: 36px;
-    height: 36px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    border-radius: 7px;
-
-    background: transparent;
-    color: #555555;
-
-    font-size: 19px;
-    cursor: pointer;
-
-    transition: background 0.2s ease,
-                color 0.2s ease;
-}
-
-.ink-tool:hover,
-.ink-setting:hover {
-    background: #f0f0f0;
-    color: #222222;
-}
-
-/* Active Tool */
-
-.ink-tool.active {
-    background: #e8efff;
-    color: #2563eb;
-}
-
-/* Toolbar Divider */
-
-.ink-toolbar-divider {
-    width: 1px;
-    height: 27px;
-    background: #e5e5e5;
-}
-
-/* Colour Picker */
-
-.ink-color-control {
-    width: 32px;
-    height: 32px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-}
-
-.ink-color-control input {
-    width: 25px;
-    height: 25px;
-
-    padding: 2px;
-    border: 1px solid #dddddd;
-    border-radius: 50%;
-
-    background: transparent;
-    cursor: pointer;
-}
-
-/* Ink Thickness */
-
-#inkThickness {
-    width: 85px;
-    accent-color: #2563eb;
-    cursor: pointer;
-}
-
-/* Toolbar Settings */
-
-.ink-setting {
-    font-size: 17px;
+  background: #f2dfd9;
+  color: var(--danger);
 }
 
 
-/* =====================================
-   7. Writing Area
-   ===================================== */
+/* =========================================================
+   DOCUMENT EDITOR
+   ========================================================= */
 
-.writing-area {
-    flex: 1;
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 90px 60px 55px;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+.document-editor-panel {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  width: 100%;
+  max-width: 1120px;
+
+  margin: 0 auto;
 }
 
-
-/* Editor Surface - Text and Ink Container */
-
-.editor-surface {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    overflow: hidden;
-    isolation: isolate;
+.document-heading {
+  padding: 29px 44px 19px;
 }
-
-
-/* Document Title */
 
 .document-title {
-    border: none;
-    outline: none;
-    font-size: 30px;
-    font-weight: bold;
-    color: #222222;
-    margin-bottom: 25px;
-    width: 100%;
-    background: transparent;
-    font-family: Arial, sans-serif;
+  display: block;
+
+  width: 100%;
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: var(--ink);
+
+  font: 700 clamp(27px, 3vw, 36px) Georgia, serif;
+  letter-spacing: -.8px;
 }
 
 .document-title::placeholder {
-    color: #cccccc;
+  color: #b9b0a3;
 }
 
-/* Text Editor */
+.document-description {
+  margin: 8px 0 0;
 
-.editor {
-    flex: 1;
-    width: 100%;
-    resize: none;
-    border: none;
-    outline: none;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.9;
-    color: #444444;
-    background: transparent;
-    position: relative;
-    z-index: 2;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.editor::placeholder {
-    color: #bbbbbb;
+.document-paper {
+  display: flex;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e5ddcf;
+  border-radius: 12px;
+
+  background: var(--paper);
+
+  box-shadow: var(--shadow);
 }
 
-/* =====================================
-   8. Status Bar
-   ===================================== */
+.document-editor {
+  flex: 1;
 
-.status-bar {
-    height: 38px;
-    min-height: 38px;
-    border-top: 1px solid #eeeeee;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 0 25px;
-    font-size: 11px;
-    color: #888888;
+  width: 100%;
+  min-height: 0;
+
+  padding: 34px 44px;
+
+  resize: none;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: #39352f;
+
+  font: 14px/1.95 "Segoe UI", Arial, sans-serif;
+
+  overflow: auto;
 }
 
-.status-right {
-    margin-left: auto;
+.document-editor::placeholder {
+  color: #b7aea1;
 }
 
-/* =====================================
-   9. Scrollbar Styling
-   ===================================== */
 
-.document-list::-webkit-scrollbar,
-.tab-container::-webkit-scrollbar,
-.editor::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+/* =========================================================
+   DOCUMENT STATUSBAR
+   ========================================================= */
+
+.document-statusbar {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 37px;
+  padding: 0 4px;
+
+  color: var(--muted);
+  font-size: 10px;
 }
 
-.document-list::-webkit-scrollbar-thumb,
-.tab-container::-webkit-scrollbar-thumb,
-.editor::-webkit-scrollbar-thumb {
-    background: #cccccc;
-    border-radius: 10px;
+.status-separator {
+  color: #c4b9a9;
 }
 
-.document-list::-webkit-scrollbar-track,
-.tab-container::-webkit-scrollbar-track {
-    background: transparent;
+.status-spacer {
+  flex: 1;
 }
 
-/* =====================================
-   10. Focus Effects
-   ===================================== */
-
-.document-title:focus,
-.editor:focus {
-    outline: none;
+.document-status-label {
+  color: var(--faint);
 }
 
-/* =====================================
-   11. Mobile Responsiveness
-   ===================================== */
+
+/* =========================================================
+   EMPTY STATES
+   ========================================================= */
+
+.library-empty {
+  padding: 12px 9px;
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.empty-document-state {
+  display: grid;
+  place-items: center;
+
+  flex: 1;
+
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-document-state strong {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--ink);
+  font: 600 19px Georgia, serif;
+}
+
+.empty-document-state p {
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    flex-basis: 215px;
+    width: 215px;
+    min-width: 215px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .document-workspace {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .document-heading {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .document-editor {
+    padding: 28px;
+  }
+
+  .whiteboard-layout {
+    padding-right: 13px;
+    padding-left: 13px;
+    gap: 0 11px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
 
 @media (max-width: 650px) {
 
-    .sidebar {
-        width: 180px;
-        min-width: 180px;
-        padding: 15px 8px;
-    }
+  .sidebar {
+    flex-basis: 62px;
+    width: 62px;
+    min-width: 62px;
 
-    .brand h1 {
-        font-size: 20px;
-    }
+    align-items: center;
 
-    .writing-area {
-        padding: 30px 18px;
-    }
+    padding: 17px 7px 12px;
+  }
 
-    .document-title {
-        font-size: 23px;
-    }
+  .brand {
+    margin: 0 0 25px;
+  }
 
-    .editor {
-        font-size: 14px;
-    }
+  .brand-name,
+  .sidebar-section-label,
+  .sidebar-divider,
+  .sidebar-list-heading,
+  .library-list,
+  .sidebar-bottom {
+    display: none;
+  }
 
-    .editor-header {
-        padding: 0 12px;
-    }
-
-    .status-bar {
-        gap: 8px;
-        padding: 0 10px;
-        font-size: 9px;
-    }
-
-    .tab-container {
-        padding: 0 8px;
-    }
-    .ink-toolbar {
-    top: 105px;
-    right: 10px;
-    gap: 5px;
-    padding: 6px;
-}
-
-.ink-tool,
-.ink-setting {
-    width: 30px;
-    height: 30px;
-    font-size: 16px;
-}
-
-#inkThickness {
-    width: 55px;
-}
-
-.writing-area {
-    padding-top: 85px;
-}
-
-}
-
-/* =====================================
-   12. Small Mobile Screens
-   ===================================== */
-
-@media (max-width: 400px) {
-
-    .sidebar {
-        width: 135px;
-        min-width: 135px;
-    }
-
-    .brand h1 {
-        font-size: 17px;
-    }
-
-    .new-note-button {
-        font-size: 11px;
-        padding: 10px 5px;
-    }
-
-    .writing-area {
-        padding: 85px 25px 12px;
-    }
-
-    .document-title {
-        font-size: 20px;
-    }
-
-    .status-bar {
-        gap: 5px;
-        font-size: 8px;
-    }
-
-}
-
-/* =====================================
-   13. Ink Canvas Preparation
-   ===================================== */
-
-.ink-canvas {
-    position: absolute;
-    inset: 0;
+  .primary-nav {
     width: 100%;
-    height: 100%;
+  }
 
-    z-index: 3;
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
 
-    pointer-events: none;
-    touch-action: none;
+  .nav-item span:last-child {
+    display: none;
+  }
+
+  .nav-icon {
+    font-size: 19px;
+  }
+
+  .topbar {
+    min-height: 68px;
+    padding: 0 13px;
+  }
+
+  .topbar h1 {
+    font-size: 19px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .save-indicator {
+    display: none;
+  }
+
+  .button {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .whiteboard-layout {
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 35px;
+
+    padding: 10px 8px 0;
+    gap: 0 7px;
+  }
+
+  .board-toolbar {
+    width: 46px;
+    padding: 8px 4px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .tool-button {
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
+  }
+
+  .toolbar-rule {
+    width: 25px;
+  }
+
+  .color-picker-wrap {
+    width: 35px;
+    height: 35px;
+  }
+
+  .color-picker-wrap input {
+    width: 24px;
+    height: 24px;
+  }
+
+  .thickness-control {
+    height: 72px;
+  }
+
+  .board-viewport {
+    border-radius: 10px;
+  }
+
+  .board-zoom-controls {
+    right: 7px;
+    bottom: 7px;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .board-zoom-controls button {
+    min-width: 25px;
+    height: 25px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  #zoomLevel {
+    min-width: 36px;
+    font-size: 9px;
+  }
+
+  .board-statusbar {
+    min-height: 35px;
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .board-empty-hint {
+    width: 90%;
+  }
+
+  .board-empty-hint strong {
+    font-size: 15px;
+  }
+
+  .board-empty-hint span:last-child {
+    font-size: 10px;
+  }
+
+  .document-workspace {
+    padding: 0 9px 10px;
+  }
+
+  .document-heading {
+    padding: 22px 16px 15px;
+  }
+
+  .document-title {
+    font-size: 27px;
+  }
+
+  .document-editor {
+    padding: 20px 17px;
+    font-size: 13px;
+  }
+
+  .document-statusbar {
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .document-status-label {
+    display: none;
+  }
+
 }
 
+
+/* =========================================================
+   SMALL MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .whiteboard-layout {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0 5px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .board-toolbar {
+    width: 42px;
+    padding: 7px 3px;
+  }
+
+  .tool-button {
+    width: 33px;
+    height: 33px;
+  }
+
+  .board-statusbar > span:last-child {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+}

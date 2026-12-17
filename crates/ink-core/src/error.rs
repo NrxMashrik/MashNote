@@ -9,6 +9,8 @@ pub enum InkError {
     InvalidBrushSize,
     InvalidOpacity,
     InvalidDocumentDimensions,
+    InvalidDocumentId,
+    PointOutsideDocumentBounds,
     EmptyStroke,
     DuplicateStrokeId,
     StrokeIdExhausted,
@@ -24,6 +26,10 @@ impl fmt::Display for InkError {
             Self::InvalidBrushSize => "Brush size must be positive and finite",
             Self::InvalidOpacity => "Opacity must be within 0.0 and 1.0",
             Self::InvalidDocumentDimensions => "Document dimensions must be positive and finite",
+            Self::InvalidDocumentId => {
+                "Document ID must be non-empty and have no surrounding whitespace"
+            }
+            Self::PointOutsideDocumentBounds => "Point lies outside document boundaries",
             Self::EmptyStroke => "A stroke must contain at least one point",
             Self::DuplicateStrokeId => "Stroke ID already exists",
             Self::StrokeIdExhausted => "Stroke ID counter exhausted",
