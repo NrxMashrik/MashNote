@@ -141,7 +141,7 @@ MashNote is built around the following principles:
 
 MashNote is currently under active development.
 
-Constructive feedback, suggestions, and technical discussions are welcome.
+Constructive feedback, suggestions, and technical discussions will be available soon.
 
 Please open an issue before proposing significant architectural changes.
 
@@ -159,5 +159,5 @@ Founder and Developer of MashNote.
 
 GitHub: [@NrxMashrik](https://github.com/NrxMashrik)
 
-*Building something meaningful, one milestone at a time.*
+
 
